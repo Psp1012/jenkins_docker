@@ -10,7 +10,7 @@ stages {
     stage('Checkout') {
         steps {
             git branch: 'main',
-                url: 'https://github.com/Psp1012/jenkins_docker.git',
+                url: 'https://github.com/Naveen04jan/ven.git',
                 credentialsId: 'github-token'
         }
     }
