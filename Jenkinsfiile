@@ -10,7 +10,7 @@ stages {
     stage('Checkout') {
         steps {
             git branch: 'main',
-                url: 'https://github.com/Psp1012/jenkins_docker.git',
+                url: 'https://github.com/Naveen04jan/ven.git',
                 credentialsId: 'github-token'
         }
     }
@@ -46,7 +46,7 @@ post {
         emailext(
             subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
             body: "Build succeeded!\nCheck: ${BUILD_URL}",
-            to: "vvce24cse0485@vvce.ac.in"
+            to: "naveenmys64@gmail.com"
         )
     }
 
