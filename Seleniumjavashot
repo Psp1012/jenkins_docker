@@ -1,0 +1,41 @@
+
+package com.vvce.tests;
+
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.*;
+import java.time.Duration;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class LoginFunctionalTest {
+
+    @Test
+    void testLogin() {
+
+        WebDriver d = new ChromeDriver();
+
+        try {
+            d.get("https://vvce.ion-education.in/login");
+
+            WebDriverWait w = new WebDriverWait(d, Duration.ofSeconds(30));
+
+            w.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//input[@type='text' or @name='username' or contains(@placeholder,'Username')]")
+            )).sendKeys("451378113094");
+
+            d.findElement(By.cssSelector("input[type='password']"))
+                .sendKeys("12072006");
+
+            d.findElement(By.xpath("//button[contains(.,'Sign In') or @type='submit']"))
+                .click();
+
+            assertTrue(w.until(ExpectedConditions.not(
+                ExpectedConditions.urlContains("/login")
+            )));
+
+        } finally {
+            d.quit();
+        }
+    }
+}
